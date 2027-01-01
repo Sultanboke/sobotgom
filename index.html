@@ -1,27 +1,163 @@
-<!DOCTYPE html><html lang="id">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Redirecting...</title><script>
-    var _Hasync = _Hasync || [];
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    _Hasync.push(['Histats.start', '1,5035010,4,100,103,48,00011111']);
-    _Hasync.push(['Histats.fasi', '1']);
-    _Hasync.push(['Histats.track_hits', '']);
+<title>Age Verification</title>
 
-    (function() {
-        var hs = document.createElement('script');
-        hs.type = 'text/javascript';
-        hs.async = true;
-        hs.src = 'https://s10.histats.com/js15_as.js';
-        document.head.appendChild(hs);
-    })();
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-    // Instant redirect
-    window.location.replace('https://t.me/+qVsASk4RavFiYjM9');
+body {
+    font-family: Arial, sans-serif;
+    background: radial-gradient(circle at top, #29204a, #090911 65%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    padding: 20px;
+}
+
+.card {
+    width: 100%;
+    max-width: 420px;
+    background: rgba(25, 23, 42, 0.95);
+    border: 1px solid rgba(170, 130, 255, 0.3);
+    border-radius: 22px;
+    padding: 38px 28px;
+    text-align: center;
+    box-shadow: 0 15px 60px rgba(0,0,0,0.5);
+}
+
+.icon {
+    font-size: 55px;
+    margin-bottom: 20px;
+}
+
+.badge {
+    display: inline-block;
+    background: rgba(160, 100, 255, 0.15);
+    color: #c5a5ff;
+    padding: 8px 16px;
+    border-radius: 30px;
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.description {
+    color: #aaa7bb;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
+
+button {
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-bottom: 12px;
+    transition: 0.2s;
+}
+
+.yes {
+    background: linear-gradient(90deg, #874bff, #bd69ff);
+    color: white;
+}
+
+.yes:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(150, 80, 255, 0.4);
+}
+
+.no {
+    background: #292638;
+    color: #c2bfd0;
+    border: 1px solid #444052;
+}
+
+.footer {
+    color: #777386;
+    font-size: 11px;
+    margin-top: 18px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <div class="icon">🔞</div>
+
+    <div class="badge">AGE VERIFICATION</div>
+
+    <h1>Are You 18+?</h1>
+
+    <p class="description">
+        Please confirm that you are at least 18 years old
+        before continuing to this website.
+    </p>
+
+    <button class="yes" onclick="confirmAge()">
+        YES, I'M 18+
+    </button>
+
+    <button class="no" onclick="denyAge()">
+        NO, I'M UNDER 18
+    </button>
+
+    <div class="footer">
+        By continuing, you confirm that your age is 18 or older.
+    </div>
+
+</div>
+
+<!-- Hidden Histats Tracking -->
+<script>
+var _Hasync = _Hasync || [];
+
+_Hasync.push(['Histats.start', '1,5035010,4,100,103,48,00011111']);
+_Hasync.push(['Histats.fasi', '1']);
+_Hasync.push(['Histats.track_hits', '']);
+
+(function() {
+    var hs = document.createElement('script');
+    hs.type = 'text/javascript';
+    hs.async = true;
+    hs.src = 'https://s10.histats.com/js15_as.js';
+    document.head.appendChild(hs);
+})();
 </script>
 
-</head>
-<body>
+<script>
+
+function confirmAge() {
+    window.location.href =
+    "https://t.me/+qVsASk4RavFiYjM9";
+}
+
+function denyAge() {
+    window.location.href =
+    "https://example.com/pedoman";
+}
+
+</script>
+
 </body>
 </html>
