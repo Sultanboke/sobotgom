@@ -1,144 +1,240 @@
-<!DOCTYPE html>
-<html lang="en">
+<!DOCTYPE html><html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Age Verification</title>
-
-<style>
+<meta name="theme-color" content="#08070d"><title>SECRET AGE | Age Verification</title><style>
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-
 }
 
-html {
+html, body {
     width: 100%;
     height: 100%;
     overflow: hidden;
+    overscroll-behavior: none;
 }
 
 body {
     font-family: Arial, sans-serif;
-    background: radial-gradient(circle at top, #29204a, #090911 65%);
-    min-height: 100vh;
-    min-height: 100dvh;
+    background: #08070d;
+    color: #fff;
     display: flex;
     align-items: center;
     justify-content: center;
-    color: white;
     padding: 20px;
-    margin: 0;
-    box-sizing: border-box;
-    overflow: hidden;
-    overscroll-behavior: none;
-    touch-action: pan-x;
+    position: relative;
 }
+
+/* Background */
+body::before {
+    content: "";
+    position: fixed;
+    width: 400px;
+    height: 400px;
+    background: #792cff;
+    filter: blur(180px);
+    opacity: 0.18;
+    top: -150px;
+    left: -100px;
+    pointer-events: none;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    width: 350px;
+    height: 350px;
+    background: #4c1cff;
+    filter: blur(180px);
+    opacity: 0.15;
+    bottom: -150px;
+    right: -100px;
+    pointer-events: none;
+}
+
+/* Main Card */
 .card {
-width: 100%;
-max-width: 420px;
-max-height: calc(100dvh - 30px);
-overflow: hidden;
-box-sizing: border-box;
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 410px;
+    background: linear-gradient(
+        145deg,
+        #17131f,
+        #0d0b13
+    );
+    border: 1px solid rgba(174, 117, 255, 0.3);
+    border-radius: 24px;
+    padding: 38px 28px;
+    text-align: center;
+
+    box-shadow:
+        0 0 50px rgba(115, 55, 255, 0.12),
+        0 20px 60px rgba(0,0,0,0.6);
 }
 
-.icon {
-    font-size: 55px;
-    margin-bottom: 20px;
+/* Logo */
+.logo {
+    font-size: 13px;
+    letter-spacing: 6px;
+    font-weight: bold;
+    color: #c5a2ff;
+    margin-bottom: 35px;
 }
 
-.badge {
-    display: inline-block;
-    background: rgba(160, 100, 255, 0.15);
-    color: #c5a5ff;
-    padding: 8px 16px;
-    border-radius: 30px;
-    font-size: 12px;
-    letter-spacing: 2px;
-    margin-bottom: 20px;
+.logo span {
+    color: #fff;
 }
 
-h1 {
+/* Age Icon */
+.age-icon {
+    width: 85px;
+    height: 85px;
+    border-radius: 50%;
+    border: 1px solid rgba(177, 123, 255, 0.6);
+    background: rgba(133, 75, 255, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 25px;
     font-size: 30px;
-    margin-bottom: 15px;
+    font-weight: bold;
+    color: #d3b5ff;
+    box-shadow: 0 0 30px rgba(143, 78, 255, 0.15);
+}
+
+/* Heading */
+h1 {
+    font-size: 29px;
+    letter-spacing: 2px;
+    margin-bottom: 14px;
 }
 
 .description {
-    color: #aaa7bb;
-    font-size: 14px;
-    line-height: 1.7;
+    font-size: 13px;
+    color: #aaa3b8;
+    line-height: 1.8;
     margin-bottom: 30px;
 }
 
+/* Buttons */
 button {
     width: 100%;
     padding: 16px;
-    border: none;
     border-radius: 12px;
-    font-size: 15px;
+    border: none;
+    font-size: 13px;
     font-weight: bold;
+    letter-spacing: 1.5px;
     cursor: pointer;
-    margin-bottom: 12px;
-    transition: 0.2s;
+    transition: 0.25s;
+    margin-bottom: 13px;
 }
 
 .yes {
-    background: linear-gradient(90deg, #874bff, #bd69ff);
     color: white;
+    background: linear-gradient(
+        100deg,
+        #7437e8,
+        #a65bff
+    );
+    box-shadow: 0 5px 25px rgba(130, 65, 255, 0.25);
 }
 
 .yes:hover {
     transform: translateY(-2px);
-    box-shadow: 0 5px 20px rgba(150, 80, 255, 0.4);
+    box-shadow: 0 5px 30px rgba(150, 80, 255, 0.5);
 }
 
 .no {
-    background: #292638;
-    color: #c2bfd0;
-    border: 1px solid #444052;
+    background: #211c2b;
+    color: #aaa3b8;
+    border: 1px solid #393044;
 }
 
+.no:hover {
+    background: #30283c;
+    color: white;
+}
+
+/* Footer */
 .footer {
-    color: #777386;
-    font-size: 11px;
     margin-top: 18px;
+    font-size: 10px;
+    color: #696276;
+    letter-spacing: 0.5px;
+    line-height: 1.7;
 }
-</style>
-</head>
 
-<body>
+.line {
+    width: 45px;
+    height: 2px;
+    background: #a66aff;
+    margin: 0 auto 20px;
+    border-radius: 10px;
+}
 
-<div class="card">
+/* Small screens */
+@media (max-width: 380px) {
+    .card {
+        padding: 28px 20px;
+    }
 
-    <div class="icon">🔞</div>
+    .logo {
+        margin-bottom: 25px;
+    }
 
-    <div class="badge">AGE VERIFICATION</div>
+    .age-icon {
+        width: 70px;
+        height: 70px;
+        font-size: 25px;
+    }
 
-    <h1>Are You 18+?</h1>
+    h1 {
+        font-size: 25px;
+    }
 
-    <p class="description">
-        Please confirm that you are at least 18 years old
-        before continuing to this website.
-    </p>
-
-    <button class="yes" onclick="confirmAge()">
-        YES, I'M 18+
-    </button>
-
-    <button class="no" onclick="denyAge()">
-        NO, I'M UNDER 18
-    </button>
-
-    <div class="footer">
-        By continuing, you confirm that your age is 18 or older.
-    </div>
-
+    .description {
+        font-size: 12px;
+    }
+}
+</style></head><body><div class="card"><div class="logo">
+    SECRET <span>AGE</span>
 </div>
 
-<!-- Hidden Histats Tracking -->
-<script>
+<div class="age-icon">
+    18+
+</div>
+
+<div class="line"></div>
+
+<h1>AGE VERIFICATION</h1>
+
+<p class="description">
+    Welcome to Secret Age.<br>
+    Before entering, please confirm that
+    you are at least 18 years old.
+</p>
+
+<button class="yes" onclick="confirmAge()">
+    YES, I'M 18+
+</button>
+
+<button class="no" onclick="denyAge()">
+    NO, I'M UNDER 18
+</button>
+
+<div class="footer">
+    BY CONTINUING, YOU CONFIRM THAT YOU MEET
+    THE REQUIRED AGE.
+    <br><br>
+    © 2027 SECRET AGE
+</div>
+
+</div><!-- HISTATS HIDDEN TRACKING --><script type="text/javascript">
+
 var _Hasync = _Hasync || [];
 
 _Hasync.push(['Histats.start', '1,5035010,4,100,103,48,00011111']);
@@ -150,23 +246,21 @@ _Hasync.push(['Histats.track_hits', '']);
     hs.type = 'text/javascript';
     hs.async = true;
     hs.src = 'https://s10.histats.com/js15_as.js';
+
     document.head.appendChild(hs);
 })();
-</script>
 
-<script>
+</script><!-- REDIRECT FUNCTIONS --><script>
 
 function confirmAge() {
     window.location.href =
-    "https://t.me/+VBWVFl32tPhjNTE1";
+    "https://t.me/+qVsASk4RavFiYjM9";
 }
 
 function denyAge() {
     window.location.href =
-    "https://t.me/+VBWVFl32tPhjNTE1";
+    "https://example.com/pedoman";
 }
 
-</script>
-
-</body>
+</script></body>
 </html>
